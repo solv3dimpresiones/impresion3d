@@ -135,6 +135,94 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue3),#60a5fa);
   padding:8px 14px;border-radius:50px}
 .hchip i{color:var(--blue3)}
 
+/* ===== HERO — layout 2 columnas + carrusel de especializaciones ===== */
+.hero-content{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:64px;align-items:center}
+.hero-main{min-width:0}
+@media(min-width:981px){.hero-main h1{font-size:clamp(34px,3.9vw,58px)}}
+
+.hc{position:relative;isolation:isolate;width:100%;max-width:520px;justify-self:end}
+.hc::before{content:'';position:absolute;inset:-60px -50px -20px;z-index:-2;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(37,99,235,.26),transparent 75%)}
+.hc-stage{position:relative;display:grid;margin-bottom:46px;touch-action:pan-y}
+/* capas traseras: sensación de mazo / profundidad */
+.hc-stage::before,.hc-stage::after{content:'';position:absolute;inset:0;border-radius:24px;
+  border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.045);pointer-events:none}
+.hc-stage::before{transform:translateY(14px) scale(.94);z-index:-1}
+.hc-stage::after{transform:translateY(28px) scale(.88);opacity:.5;z-index:-2}
+
+.hc-slide{grid-area:1/1;position:relative;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;
+  background:linear-gradient(165deg,#1c2a44 0%,#131c2e 100%);
+  border:1px solid rgba(255,255,255,.13);
+  box-shadow:0 32px 64px -26px rgba(0,0,0,.7),0 0 0 1px rgba(37,99,235,.08);
+  opacity:0;visibility:hidden;transform:translateX(30px);
+  transition:opacity .6s ease,transform .75s cubic-bezier(.22,.7,.2,1),visibility 0s linear .75s;
+  user-select:none;-webkit-user-select:none}
+.hc-slide.side-l{transform:translateX(-30px)}
+.hc-slide.side-r{transform:translateX(30px)}
+.hc-slide.is-active{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.hc-slide.no-trans{transition:none}
+
+.hc-link{display:flex;flex-direction:column;flex:1;color:inherit;-webkit-tap-highlight-color:transparent;border-radius:inherit}
+.hc-link:focus-visible{outline:3px solid #60a5fa;outline-offset:-3px}
+.hc-media{position:relative;aspect-ratio:16/13;overflow:hidden;background:#0b1220}
+.hc-media img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);
+  -webkit-user-drag:none;transition:transform .9s cubic-bezier(.22,.7,.2,1)}
+.hc-link:hover .hc-media img{transform:scale(1.05)}
+.hc-media::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(17,24,39,0) 52%,rgba(19,28,46,.96) 100%),
+             linear-gradient(135deg,rgba(37,99,235,.16),transparent 45%)}
+.hc-go{position:absolute;top:14px;right:14px;z-index:2;width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:#fff;
+  background:rgba(17,24,39,.5);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);
+  transition:background .25s,transform .25s}
+.hc-go svg{width:16px;height:16px}
+.hc-link:hover .hc-go,.hc-link:focus-visible .hc-go{background:var(--blue);transform:translate(2px,-2px)}
+
+.hc-body{position:relative;z-index:2;display:flex;flex-direction:column;flex:1;margin-top:-38px;padding:0 26px 24px}
+.hc-title{font-size:22px;font-weight:800;color:#fff;margin-bottom:10px;line-height:1.2}
+.hc-desc{font-size:14.5px;color:#cbd5e1;line-height:1.65;margin-bottom:18px;font-weight:400}
+.hc-cta{margin-top:auto;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+  font-family:var(--heading);font-size:13.5px;font-weight:700;color:#93c5fd;
+  padding-top:14px;border-top:1px solid rgba(255,255,255,.12);width:100%}
+.hc-cta svg{width:16px;height:16px;transition:transform .25s}
+.hc-link:hover .hc-cta{color:#fff}
+.hc-link:hover .hc-cta svg{transform:translateX(5px)}
+
+.hc-controls{display:flex;align-items:center;justify-content:center;gap:12px}
+.hc-arrow{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:#cbd5e1;cursor:pointer;
+  backdrop-filter:blur(8px);transition:background .2s,color .2s,border-color .2s}
+.hc-arrow:hover{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)}
+.hc-arrow svg{width:16px;height:16px}
+.hc-dots{display:flex;align-items:center}
+.hc-dot{height:32px;padding:0 4px;background:none;border:0;cursor:pointer;display:grid;place-items:center;border-radius:8px}
+.hc-dot span{position:relative;display:block;width:8px;height:8px;border-radius:8px;overflow:hidden;
+  background:rgba(255,255,255,.3);transition:width .4s ease,background .3s}
+.hc-dot:hover span{background:rgba(255,255,255,.55)}
+.hc-dot.is-active span{width:34px}
+.hc-dot span::after{content:'';position:absolute;inset:0;background:#60a5fa;transform:scaleX(0);transform-origin:left}
+.hc-dot.is-active.is-running span::after{animation:hcProgress var(--hc-dur,4800ms) linear forwards}
+.hc.is-paused .hc-dot.is-running span::after{animation-play-state:paused}
+@keyframes hcProgress{to{transform:scaleX(1)}}
+.hc-arrow:focus-visible,.hc-dot:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+
+@media(max-width:980px){
+  .hero-content{grid-template-columns:minmax(0,1fr);gap:48px}
+  .hc{max-width:620px;justify-self:center}
+}
+@media(max-width:560px){
+  .hero-content{gap:40px}
+  .hc-body{padding:0 20px 20px}
+  .hc-title{font-size:20px}
+  .hc-desc{font-size:14px;margin-bottom:14px}
+  .hc-stage{margin-bottom:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hc-slide,.hc-media img,.hc-go,.hc-cta svg,.hc-dot span{transition:none!important}
+  .hc-dot.is-active span::after{animation:none!important;transform:scaleX(1)}
+  .hc-link:hover .hc-media img{transform:none}
+}
+
 /* PROOF STRIP */
 .proof{background:#fff;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;
   padding:16px 32px;display:flex;align-items:center;gap:32px;overflow-x:auto;
@@ -350,6 +438,7 @@ footer{background:var(--dark);padding:32px;display:flex;align-items:center;
 <!-- Mensaje amplio y no técnico: SOLV3D imprime desde un llavero hasta una pieza de gran formato -->
 <section id="inicio" class="hero">
   <div class="hero-content">
+    <div class="hero-main">
     <div class="hero-badge"><i class="fa-solid fa-check-circle"></i> Impresión 3D en Buenos Aires · +10 años de experiencia</div>
     <h1>Impresión 3D para <em>ideas de todo tipo</em></h1>
     <p class="hero-sub">Desde una figura personalizada o un llavero para tu empresa, hasta un repuesto, un prototipo o un proyecto de gran formato. Si podés describirlo, probablemente lo podamos imprimir.</p>
@@ -363,6 +452,75 @@ footer{background:var(--dark);padding:32px;display:flex;align-items:center;
       <span class="hchip"><i class="fa-solid fa-gem"></i> Resina SLA</span>
       <span class="hchip"><i class="fa-solid fa-cube"></i> Escaneo 3D</span>
     </div>
+    </div>
+
+  <!-- Carrusel de especializaciones (HERO, columna derecha) -->
+  <aside class="hero-carousel hc" id="heroCarousel" role="region" aria-roledescription="carrusel" aria-label="Nuestras especializaciones">
+    <div class="hc-stage" id="hcStage" aria-live="off">
+      <div class="hc-slide is-active" role="group" aria-roledescription="diapositiva" aria-label="1 de 4" data-key="foto-a-3d">
+        <a class="hc-link" href="https://solv3dimpresiones.github.io/impresion3d/Foto-a-3D/" draggable="false">
+          <div class="hc-media">
+            <img src="assets/images/hero/foto-a-3d.webp" alt="Fotografía de un cadete con uniforme junto a la figura 3D personalizada hecha a partir de esa foto" width="960" height="960" decoding="async" fetchpriority="high" draggable="false" style="--pos:50% 45%">
+            <span class="hc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </div>
+          <div class="hc-body">
+            <h3 class="hc-title">De fotografía a modelo 3D</h3>
+            <p class="hc-desc">Convertimos fotografías y referencias visuales en modelos tridimensionales personalizados, listos para materializar.</p>
+            <span class="hc-cta">Conocé esta especialización <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+      </div>
+      <div class="hc-slide side-r" role="group" aria-roledescription="diapositiva" aria-label="2 de 4" data-key="resina">
+        <a class="hc-link" href="https://solv3dimpresiones.github.io/impresion3d/resina/" draggable="false" tabindex="-1">
+          <div class="hc-media">
+            <img src="assets/images/hero/resina.webp" alt="Piezas blancas impresas en resina con estructuras caladas y gran nivel de detalle" width="960" height="1286" decoding="async" loading="lazy" draggable="false" style="--pos:50% 62%">
+            <span class="hc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </div>
+          <div class="hc-body">
+            <h3 class="hc-title">Impresión 3D en resina</h3>
+            <p class="hc-desc">Figuras, miniaturas, esculturas y piezas de alta definición. Máximo nivel de detalle y terminaciones precisas.</p>
+            <span class="hc-cta">Conocé esta especialización <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+      </div>
+      <div class="hc-slide side-r" role="group" aria-roledescription="diapositiva" aria-label="3 de 4" data-key="repuestos">
+        <a class="hc-link" href="https://solv3dimpresiones.github.io/impresion3d/repuestos/" draggable="false" tabindex="-1">
+          <div class="hc-media">
+            <img src="assets/images/hero/repuestos.webp" alt="Piezas mecánicas negras impresas en 3D junto a una impresora y un modelo en pantalla" width="960" height="538" decoding="async" loading="lazy" draggable="false" style="--pos:45% 50%">
+            <span class="hc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </div>
+          <div class="hc-body">
+            <h3 class="hc-title">Repuestos y piezas funcionales</h3>
+            <p class="hc-desc">Reproducción y fabricación de repuestos, componentes mecánicos y piezas a medida. Soluciones para objetos difíciles de conseguir o discontinuados.</p>
+            <span class="hc-cta">Conocé esta especialización <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+      </div>
+      <div class="hc-slide side-r" role="group" aria-roledescription="diapositiva" aria-label="4 de 4" data-key="branding">
+        <a class="hc-link" href="https://solv3dimpresiones.github.io/impresion3d/branding/" draggable="false" tabindex="-1">
+          <div class="hc-media">
+            <img src="assets/images/hero/branding.webp" alt="Dos osos decorativos de gran formato pintados en colores vivos con el logo de la marca" width="960" height="1275" decoding="async" loading="lazy" draggable="false" style="--pos:50% 46%">
+            <span class="hc-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+          </div>
+          <div class="hc-body">
+            <h3 class="hc-title">Branding y merchandising</h3>
+            <p class="hc-desc">Objetos promocionales, artículos corporativos, merchandising personalizado y productos con identidad de marca.</p>
+            <span class="hc-cta">Conocé esta especialización <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="hc-controls">
+      <button type="button" class="hc-arrow hc-prev" aria-label="Especialización anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+      <div class="hc-dots">
+        <button type="button" class="hc-dot is-active is-running" aria-label="Ver: De fotografía a modelo 3D" aria-current="true"><span></span></button>
+        <button type="button" class="hc-dot" aria-label="Ver: Impresión 3D en resina"><span></span></button>
+        <button type="button" class="hc-dot" aria-label="Ver: Repuestos y piezas funcionales"><span></span></button>
+        <button type="button" class="hc-dot" aria-label="Ver: Branding y merchandising"><span></span></button>
+      </div>
+      <button type="button" class="hc-arrow hc-next" aria-label="Especialización siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+  </aside>
   </div>
 </section>
 
@@ -703,6 +861,95 @@ window.addEventListener('scroll',()=>{
   document.querySelector('header').style.boxShadow=
     window.scrollY>20?'0 4px 24px rgba(0,0,0,.12)':'0 2px 16px rgba(0,0,0,.06)';
 });
+
+// HERO — carrusel de especializaciones (vanilla). Siempre inicia en la tarjeta 1 (Foto a 3D).
+(function(){
+  const root=document.getElementById('heroCarousel'); if(!root) return;
+  const stage=root.querySelector('.hc-stage');
+  const slides=[].slice.call(root.querySelectorAll('.hc-slide'));
+  const dots=[].slice.call(root.querySelectorAll('.hc-dot'));
+  const N=slides.length; if(N<2) return;
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let cur=0, hover=false, focus=false, touch=false, offscreen=false, wasPaused=false, touchTimer=null;
+
+  function fv(el){ try{ return el.matches(':focus-visible'); }catch(e){ return true; } }
+  function restart(){
+    const d=dots[cur]; d.classList.remove('is-running'); void d.offsetWidth;
+    if(!reduce.matches) d.classList.add('is-running');
+  }
+  function paused(){ return hover||focus||touch||offscreen||document.hidden; }
+  function syncPause(){
+    const p=paused();
+    root.classList.toggle('is-paused',p);
+    stage.setAttribute('aria-live',p?'polite':'off');
+    if(wasPaused && !p) restart();          // reinicia el ciclo al terminar la interacción
+    wasPaused=p;
+  }
+  function go(n,dir){
+    n=(n+N)%N; if(n===cur) return;
+    dir=dir||(n>cur?1:-1);
+    const out=slides[cur], inn=slides[n];
+    // posición de partida de la entrante (sin transición), según dirección
+    inn.classList.add('no-trans'); inn.classList.remove('side-l','side-r');
+    inn.classList.add(dir>0?'side-r':'side-l'); void inn.offsetWidth; inn.classList.remove('no-trans');
+    out.classList.remove('is-active'); out.classList.remove('side-l','side-r'); out.classList.add(dir>0?'side-l':'side-r');
+    out.setAttribute('aria-hidden','true'); out.querySelector('a').tabIndex=-1;
+    inn.classList.add('is-active'); inn.removeAttribute('aria-hidden'); inn.querySelector('a').tabIndex=0;
+    dots[cur].classList.remove('is-active','is-running'); dots[cur].removeAttribute('aria-current');
+    cur=n;
+    dots[cur].classList.add('is-active'); dots[cur].setAttribute('aria-current','true');
+    restart();
+  }
+  // estado inicial accesible
+  slides.forEach(function(s,i){ if(i){ s.setAttribute('aria-hidden','true'); } });
+  if(reduce.matches) dots[0].classList.remove('is-running');
+
+  // Avance automático: lo dispara el fin de la barra de progreso del punto activo (se pausa con la animación)
+  root.querySelector('.hc-dots').addEventListener('animationend',function(e){
+    if(e.animationName==='hcProgress' && !paused() && !reduce.matches) go(cur+1,1);
+  });
+
+  // Navegación manual
+  root.querySelector('.hc-prev').addEventListener('click',function(){ go(cur-1,-1); });
+  root.querySelector('.hc-next').addEventListener('click',function(){ go(cur+1,1); });
+  dots.forEach(function(d,i){ d.addEventListener('click',function(){ go(i,i>cur?1:-1); }); });
+  root.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){ e.preventDefault(); go(cur-1,-1); }
+    else if(e.key==='ArrowRight'){ e.preventDefault(); go(cur+1,1); }
+  });
+
+  // Pausa por interacción (mouse, teclado, táctil, pestaña oculta, fuera de pantalla)
+  root.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse'){ hover=true; syncPause(); } });
+  root.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse'){ hover=false; syncPause(); } });
+  root.addEventListener('focusin',function(e){ focus=fv(e.target); syncPause(); });
+  root.addEventListener('focusout',function(){ focus=false; syncPause(); });
+  document.addEventListener('visibilitychange',syncPause);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){ offscreen=!en[0].isIntersecting; syncPause(); },{threshold:0.25}).observe(root);
+  }
+
+  // Swipe táctil + evitar clic accidental tras deslizar
+  let sx=0, sy=0, tracking=false, swiped=false;
+  stage.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='touch'){ clearTimeout(touchTimer); touch=true; syncPause(); }
+    sx=e.clientX; sy=e.clientY; tracking=true;
+  });
+  function endTouch(e){
+    if(e.pointerType==='touch'){ clearTimeout(touchTimer); touchTimer=setTimeout(function(){ touch=false; syncPause(); },2500); }
+  }
+  stage.addEventListener('pointerup',function(e){
+    if(tracking){
+      const dx=e.clientX-sx, dy=e.clientY-sy;
+      if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.3){
+        swiped=true; setTimeout(function(){ swiped=false; },60);
+        go(cur+(dx<0?1:-1), dx<0?1:-1);
+      }
+    }
+    tracking=false; endTouch(e);
+  });
+  stage.addEventListener('pointercancel',function(e){ tracking=false; endTouch(e); });
+  stage.addEventListener('click',function(e){ if(swiped){ e.preventDefault(); e.stopPropagation(); } },true);
+})();
 </script>
 </body>
 </html>
