@@ -69,7 +69,7 @@ section{padding:clamp(3.5rem,9vw,7rem) 1.25rem}
 .steps{display:grid;gap:2.5rem;margin-top:2.5rem;counter-reset:s}
 .step{display:grid;gap:1rem}
 .step .n{font:italic 800 3.2rem 'Montserrat',sans-serif;color:#b9b2a6;line-height:1}
-.step .media{aspect-ratio:4/3}.step .media.duo{aspect-ratio:auto}.duo{display:grid;gap:.6rem}.duo .ph,.sketchfab-embed-wrapper iframe{aspect-ratio:4/3;width:100%;display:block;border:0;border-radius:var(--r);background:var(--bg2)}.duo .ph{position:relative}.step .ph .ph{aspect-ratio:auto}.cmp{aspect-ratio:1200/727;margin-top:2rem}@media(min-width:560px){.duo{grid-template-columns:1fr 1fr}}
+.step .media{aspect-ratio:4/3}.step .media.duo{aspect-ratio:auto}.duo{display:grid;gap:.6rem}.duo .ph,.sketchfab-embed-wrapper iframe{aspect-ratio:4/3;width:100%;display:block;border:0;border-radius:var(--r);background:var(--bg2)}.duo .ph{position:relative}.step .ph .ph{aspect-ratio:auto}.cmp{aspect-ratio:1200/727;margin-top:2rem}@media(min-width:560px){.duo{grid-template-columns:1fr 1fr}}@media(min-width:700px){.shots,.cpair{grid-template-columns:1fr 1fr}.cpair .ph{aspect-ratio:auto;flex:1;min-height:320px}}
 .note{border-left:3px solid var(--ink);padding:.6rem 1rem;margin-top:2rem;color:var(--ink);font-size:.95rem}
 .alt{background:var(--bg2)}
 .vs{display:grid;gap:2rem;margin-top:2rem}
@@ -121,8 +121,8 @@ footer{padding:2rem 1.25rem 5rem;text-align:center;font-size:.85rem;color:var(--
 .indep{margin-top:2rem;border-top:1px solid #cfc8bb;padding-top:1.5rem}.axes{display:grid;gap:.8rem;margin-top:1rem}
 .axes div{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.axes span{font:700 .75rem 'Montserrat',sans-serif;letter-spacing:.1em;text-transform:uppercase;min-width:7rem}.axes i{font-style:normal;border:1px solid #bdb5a6;padding:.3rem .8rem;border-radius:99px;font-size:.85rem}
 .dif{margin:1rem 0 0;color:var(--ink)}
-.case{display:grid;gap:2rem;margin:2rem 0}.cs .n{display:block;font:700 .75rem 'Montserrat',sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.6rem}
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}.shots .ph{aspect-ratio:9/16}
+.case{display:grid;gap:2rem;margin:2rem 0;align-items:start}.cs .n{display:block;font:700 .75rem 'Montserrat',sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.6rem}
+.shots{display:grid;gap:.8rem;align-items:start}.shots .ph{aspect-ratio:auto;background:none;overflow:visible}.shots .ph.miss{aspect-ratio:9/16}.shots img{position:static;height:auto;object-fit:contain;border-radius:var(--r);cursor:zoom-in}.cpair{display:grid;gap:.8rem;align-items:stretch}.cpair .cs{display:flex;flex-direction:column}.cpair .ph{aspect-ratio:4/5}
 .vwrap{background:#000;border-radius:var(--r);overflow:hidden}.vwrap video{display:block;width:100%;max-height:75vh;background:#000}
 .casos{display:grid;gap:1.2rem;margin:2rem 0}
 .cc{background:#fff;border:1px solid #d9d2c5;border-radius:var(--r);overflow:hidden}.cc .imgs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px}.cc .ph{aspect-ratio:4/5;border-radius:0}
@@ -132,7 +132,7 @@ footer{padding:2rem 1.25rem 5rem;text-align:center;font-size:.85rem;color:var(--
 .dcard{display:grid;gap:1rem;margin:2rem 0}.dc{background:#fff;border:1px solid #d9d2c5;border-radius:var(--r);padding:1.4rem}.dc.win{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 .dc b.big{display:block;font:800 2.2rem 'Montserrat',sans-serif;line-height:1.1;margin:.3rem 0}.dc s{color:var(--mute)}.save{display:inline-block;background:var(--gold);font:800 .9rem 'Montserrat',sans-serif;padding:.4rem .8rem;border-radius:99px;margin-top:.6rem}
 .aclar{margin:0 0 2rem;font-size:.92rem}
-@media(min-width:860px){.mods{grid-template-columns:1fr 1fr}.case{grid-template-columns:1.1fr .9fr 1fr;align-items:start}.casos{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}.dcard{grid-template-columns:1fr 1fr}}
+@media(min-width:860px){.mods{grid-template-columns:1fr 1fr}.case{grid-template-columns:1fr 1fr}.casos{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}.dcard{grid-template-columns:1fr 1fr}}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
@@ -256,13 +256,15 @@ footer{padding:2rem 1.25rem 5rem;text-align:center;font-size:.85rem;color:var(--
  <h2>Una figura hecha a medida, hasta el último detalle.</h2>
  <p style="max-width:42em">Sin pintura no significa genérico. Así fue un pedido real: el cliente envió una foto de referencia y consultó si podíamos modificar un detalle específico.</p>
  <ul class="dif"><li>No imprimimos un modelo genérico: lo personalizamos según tu pedido.</li><li>Podés pedir modificaciones antes de fabricar la pieza.</li><li>Un resultado detallado y personalizado, sin necesidad de pintura artesanal.</li></ul>
- <div class="case">
+  <div class="case">
   <div class="cs"><span class="n">01 · La conversación</span>
    <div class="shots"><div class="ph"><img loading="lazy" src="assets/caso-whatsapp-1.jpg" alt="Captura de la conversación de WhatsApp: el cliente envía la referencia y pide una modificación" width="720" height="1280"></div><div class="ph"><img loading="lazy" src="assets/caso-whatsapp-2.jpg" alt="Captura de la conversación de WhatsApp: SOLV3D confirma y resuelve el pedido" width="720" height="1280"></div></div></div>
-  <div class="cs"><span class="n">02 · La pieza impresa</span>
-   <div class="ph" style="aspect-ratio:4/5"><img loading="lazy" src="assets/caso-pieza-impresa.jpg" alt="Pieza monocromática impresa con los detalles y modificaciones solicitados" width="1200" height="1500"></div></div>
-  <div class="cs vid"><span class="n">03 · El video</span>
-   <div class="vwrap"><video controls playsinline preload="metadata" src="assets/caso-video.mp4#t=0.1" aria-label="Video de la pieza terminada"></video></div></div>
+  <div class="cpair">
+   <div class="cs"><span class="n">02 · La pieza impresa</span>
+    <div class="ph"><img loading="lazy" style="object-position:center 40%" src="assets/caso-pieza-impresa.jpg" alt="Pieza monocromática impresa con los detalles y modificaciones solicitados" width="1200" height="1500"></div></div>
+   <div class="cs vid"><span class="n">03 · El video</span>
+    <div class="vwrap"><video controls playsinline preload="metadata" src="assets/caso-video.mp4#t=0.1" aria-label="Video de la pieza terminada"></video></div></div>
+  </div>
  </div>
  <a href="https://wa.me/5491130498153?text=Hola%20SOLV3D!%20Quiero%20una%20figura%20monocrom%C3%A1tica%20personalizada%2C%20con%20modificaciones." target="_blank" onclick="return gtag_report_conversion(this.href)" class="btn">Quiero una figura monocromática</a>
 </div>
@@ -444,6 +446,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList
  if(v)v.addEventListener("error",function(){var p=v.parentNode;p.className="ph miss";p.style.aspectRatio="16/9";p.textContent="caso-video.mp4"},true);
 })();
 
+document.querySelectorAll(".shots img,.cpair .ph img").forEach(function(i){i.style.cursor="zoom-in";i.addEventListener("click",function(){lbi.src=i.src;lbi.alt=i.alt;lb.classList.add("on")})});
 /* Revelado sutil */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.08});
 document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
