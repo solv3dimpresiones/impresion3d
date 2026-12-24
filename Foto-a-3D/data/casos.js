@@ -78,6 +78,6 @@ window.SOLV3D_DATA = {
       costo_impresion: 65000,
       costo_pintura: 100000,
       total: 185000
-    }
+    },
 
 };
