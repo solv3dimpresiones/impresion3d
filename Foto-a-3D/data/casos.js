@@ -66,4 +66,18 @@ window.SOLV3D_DATA = {
     precioUnitario: 70000,
     precioPorPiezaEnLote: 40000
   }
+       {
+      tipo: "realizado",
+      titulo: "Gusano con cuchilla",
+      descripcion: "Figura de 40 cm de altura, modelada a medida, impresa en filamento y terminada con pintura artesanal.",
+      tecnologia: "filamento",
+      modalidad: "pintada",
+      foto_referencia: "assets/casos/gusano-cuchilla-referencia.jpg",
+      foto_resultado: "assets/casos/gusano-cuchilla-resultado.jpg",
+      costo_modelado: 20000,
+      costo_impresion: 65000,
+      costo_pintura: 100000,
+      total: 185000
+    }
+
 };
